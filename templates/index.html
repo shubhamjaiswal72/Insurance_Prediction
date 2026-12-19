@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Insurance Cost Predictor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            min-height: 100vh;
+            color: #1e293b;
+        }
+
+        header {
+            background: #142b4a;
+            color: white;
+            padding: 24px 8%;
+        }
+
+        header h1 {
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        header p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dbe2ea;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            color: #1e293b;
+        }
+
+        input:focus, select:focus {
+            border-color: #2563eb;
+            outline: 2px solid #bfdbfe;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 28px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            display: none;
+            margin-top: 25px;
+            padding: 25px;
+            border-radius: 10px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            text-align: center;
+        }
+
+        .result h3 {
+            color: #1e40af;
+            margin-bottom: 12px;
+        }
+
+        .result h2 {
+            font-size: 32px;
+            color: #2563eb;
+        }
+
+        .error {
+            display: none;
+            margin-top: 20px;
+            color: #b91c1c;
+            background: #fef2f2;
+            padding: 14px;
+            border-radius: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 22px;
+            }
+
+            .intro h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Insurance Predictor</h1>
+    <p>Smart Machine Learning Based Insurance Cost Prediction</p>
+</header>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Calculate Your Insurance Cost</h2>
+        <p>
+            Enter your information below to estimate
+            your insurance charges using our ML model.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <form id="predictionForm" novalidate>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="text" id="age" name="age"
+                           inputmode="numeric" autocomplete="off"
+                           placeholder="Enter your age (1 to 120)">
+                </div>
+
+                <div class="form-group">
+                    <label for="bmi">BMI</label>
+                    <input type="text" id="bmi" name="bmi"
+                           inputmode="decimal" autocomplete="off"
+                           placeholder="Enter BMI (for example 24.5)">
+                </div>
+
+                <div class="form-group">
+                    <label for="children">Number of Children</label>
+                    <input type="text" id="children" name="children"
+                           inputmode="numeric" autocomplete="off"
+                           placeholder="Enter number of children (0 to 20)">
+                </div>
+
+                <div class="form-group">
+                    <label for="sex">Sex</label>
+                    <select id="sex" name="sex">
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="smoker">Smoking Status</label>
+                    <select id="smoker" name="smoker">
+                        <option value="">Select</option>
+                        <option value="yes">Yes</option>
+                        <option value="no">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="region">Region</label>
+                    <select id="region" name="region">
+                        <option value="">Select Region</option>
+                        <option value="northeast">Northeast</option>
+                        <option value="northwest">Northwest</option>
+                        <option value="southeast">Southeast</option>
+                        <option value="southwest">Southwest</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" id="predictBtn">
+                Predict Insurance Cost
+            </button>
+
+        </form>
+
+        <div class="result" id="result">
+            <h3>Prediction Result</h3>
+            <p>Estimated Insurance Charges</p>
+            <h2 id="predictionValue"></h2>
+        </div>
+
+        <div class="error" id="error"></div>
+
+    </div>
+
+</div>
+
+<footer>
+    Insurance Prediction System | Powered by Machine Learning
+</footer>
+
+
+<script>
+
+    const form = document.getElementById("predictionForm");
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const result = document.getElementById("result");
+        const error = document.getElementById("error");
+        const button = document.getElementById("predictBtn");
+
+        result.style.display = "none";
+        error.style.display = "none";
+
+        function showError(message) {
+            error.textContent = message;
+            error.style.display = "block";
+        }
+
+        // Read the raw text first, so empty boxes are not treated as 0
+        const ageText = document.getElementById("age").value.trim();
+        const bmiText = document.getElementById("bmi").value.trim();
+        const childrenText = document.getElementById("children").value.trim();
+        const sex = document.getElementById("sex").value;
+        const smoker = document.getElementById("smoker").value;
+        const region = document.getElementById("region").value;
+
+        const age = Number(ageText);
+        const bmi = Number(bmiText);
+        const children = Number(childrenText);
+
+        // Validation happens here, after you click Predict
+        if (ageText === "" || isNaN(age) || age < 1 || age > 120) {
+            showError("Please enter an age between 1 and 120.");
+            return;
+        }
+        if (bmiText === "" || isNaN(bmi) || bmi < 10 || bmi > 100) {
+            showError("Please enter a BMI between 10 and 100.");
+            return;
+        }
+        if (childrenText === "" || isNaN(children) || children < 0 || children > 20) {
+            showError("Please enter number of children between 0 and 20.");
+            return;
+        }
+        if (!sex) {
+            showError("Please select sex.");
+            return;
+        }
+        if (!smoker) {
+            showError("Please select smoking status.");
+            return;
+        }
+        if (!region) {
+            showError("Please select a region.");
+            return;
+        }
+
+        const data = {
+            age: age,
+            bmi: bmi,
+            children: children,
+            sex: sex,
+            smoker: smoker,
+            region: region
+        };
+
+        button.disabled = true;
+        button.textContent = "Predicting...";
+
+        try {
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(data)
+            });
+
+            const output = await response.json();
+
+            if (!response.ok) {
+                throw new Error(output.error || "Prediction failed");
+            }
+
+            document.getElementById("predictionValue").textContent =
+                "$" + Number(output.predicted_insurance_cost).toFixed(2);
+
+            result.style.display = "block";
+
+        } catch (err) {
+
+            showError(err.message);
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Predict Insurance Cost";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
